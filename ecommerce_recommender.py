@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import opendatasets as od
@@ -10,13 +12,18 @@ print("Downloading dataset...")
 dataset_url = "https://www.kaggle.com/datasets/carrie1/ecommerce-data"
 od.download(dataset_url)
 
-df = pd.read_csv('ecommerce-data/Online Retail II.csv', encoding='ISO-8859-1')
+csv_path = Path('ecommerce-data/data.csv')
+if not csv_path.exists():
+    csv_path = Path('ecommerce-data/Online Retail II.csv')
+df = pd.read_csv(csv_path, encoding='ISO-8859-1').rename(
+    columns={'CustomerID': 'Customer ID'}
+)
 print(f"Dataset loaded with {df.shape[0]} rows and {df.shape[1]} columns.")
 
 
 df = df[['Description', 'StockCode', 'InvoiceNo', 'Customer ID', 'Quantity']]
-df.dropna(subset=['Customer ID'], inplace=True)
-df['Customer ID'] = df['Customer ID'].astype(str)
+df = df.dropna(subset=['Customer ID', 'Description']).copy()
+df['Customer ID'] = df['Customer ID'].astype(str).str.replace(r'\.0$', '', regex=True)
 
 df = df[df['Quantity'] > 0]
 

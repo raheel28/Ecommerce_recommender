@@ -1,24 +1,19 @@
-# 🛒 E-commerce Product Recommender System
+# E-commerce product recommendations
 
-This project implements a **Product Recommendation System** for an e-commerce platform using **Collaborative Filtering** and **Content-Based Filtering** techniques.
+This project compares two ways to recommend products from retail transactions.
 
----
+- **Similar products** use TF-IDF and cosine similarity to find related descriptions.
+- **Customer recommendations** rank items by the quantities purchased by customers with similar buying histories.
 
-##  Features
+## Run locally
 
-- **Content-Based Filtering:** Recommends products similar to a given product using TF-IDF and cosine similarity.
-- **Collaborative Filtering:** Recommends products based on customer purchase history using user similarity.
-- Supports **real-world e-commerce data** from [Online Retail II dataset](https://www.kaggle.com/datasets/carrie1/ecommerce-data).
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python ecommerce_recommender.py
+```
 
----
+The first run downloads [retail transactions from Kaggle](https://www.kaggle.com/datasets/carrie1/ecommerce-data). Provide your Kaggle credentials when prompted and keep them outside version control.
 
-##  Tech Stack
-
-- Python 3
-- Pandas, NumPy
-- Scikit-learn
-- Matplotlib, Seaborn (optional for visualization)
-- Opendatasets (to fetch dataset from Kaggle)
-
----
-
+The script prints five suggestions for a sample product and for customer `17850`. The similarity matrices are held in memory, so larger datasets may require more RAM.
